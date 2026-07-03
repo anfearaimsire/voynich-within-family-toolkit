@@ -4,8 +4,12 @@ Files in this archive, sized as of submission to *Cryptologia* (June 2026).
 
 ## Code
 
-- `scripts/structenc_hc.py` — load-bearing permutation-corrected hand-cranking residual probe
-- `scripts/normalize-tokenization.py` — byte-grain + LZ76 normalisation
+- `structenc_hc.py` — load-bearing permutation-corrected hand-cranking residual
+  probe, plus the §3.9 2D templating/non-stationarity decomposition, the §3.12
+  sliding-window topology detector, and the §3.11 synthetic-control generators.
+  Standard library only. Run `python structenc_hc.py --demo` for the
+  self-contained validation battery.
+- `normalize-tokenization.py` — byte-grain + LZ76 normalisation
 
 ## Manuscript
 
@@ -22,5 +26,6 @@ listed in DATA-AVAILABILITY.md with their public sources.
 
 - `README.md` — top-level orientation, citation, and reproduction notes
 - `DATA-AVAILABILITY.md` — formal data-availability statement
+- `SYNTHETIC-VALIDATION.md` — self-contained `--demo` validation battery
 - `LICENSE` — MIT license for code
 - `MANIFEST.md` — this file

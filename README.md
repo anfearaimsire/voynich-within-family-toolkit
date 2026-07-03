@@ -14,9 +14,11 @@ Submitted to *Cryptologia*, June 2026.
 
 | File | What it is |
 |---|---|
-| `paper-b-cryptologia-submission-draft.pdf` | The submitted manuscript (with author details) |
-| `structenc_hc.py` | The permutation-baseline-corrected hand-cranking residual probe |
+| `paper-b-cryptologia-submission-draft.pdf` | The manuscript (with author details) |
+| `paper-b-cryptologia-anonymous.pdf` | The manuscript with author details redacted (anonymous review) |
+| `structenc_hc.py` | The corrected hand-cranking residual probe + 2D decomposition (§3.9) + topology detector (§3.12) + synthetic controls (§3.11) |
 | `normalize-tokenization.py` | Byte-grain and Lempel-Ziv normalisation for cross-system comparison |
+| `SYNTHETIC-VALIDATION.md` | Self-contained `--demo` battery reproducing the method's claims with no external data |
 | `pipeline/parse_q20.py` | Parser for the Voynich Currier-B section 20 (EVA transliteration) |
 | `data/q20_paragraphs.json` | Voynichese q20 parsed token stream (1,870 word tokens, 9,965 chars) |
 | `data/latin_litany/` | Eight Latin litanies (~3,961 word tokens), plus the Akathist Hymn in romanised Koine Greek |
@@ -29,18 +31,21 @@ Submitted to *Cryptologia*, June 2026.
 
 ## How to reproduce
 
-1. Python 3.11+ recommended. Dependencies: `numpy`, `scipy`. No external API calls.
-2. Generate the q20 entropy battery:
+1. Python 3.11+ recommended. **No dependencies** — standard library only, no
+   external API calls.
+2. Reproduce the method's claims with **no external data** (self-contained
+   synthetic-control battery — see `SYNTHETIC-VALIDATION.md`):
    ```
-   python pipeline/parse_q20.py
-   python structenc_hc.py --corpus data/q20_paragraphs.json --grain char --n_perm 1000
+   python structenc_hc.py --demo
    ```
-3. Run the full cross-corpus battery:
+3. Run the probe on a corpus token stream (JSON list of tokens), at either
+   grain, optionally with the §3.9 2D decomposition:
    ```
-   python structenc_hc.py --battery all
+   python structenc_hc.py --corpus data/q20_paragraphs.json --grain char --n_perm 1000 --decompose
    ```
 
-Outputs are deposited in `reports/`.
+The `data/` corpora and the `pipeline/parse_q20.py` parser are gated behind
+their source licenses and are archived separately; see `DATA-AVAILABILITY.md`.
 
 ---
 
@@ -80,9 +85,10 @@ Outputs are deposited in `reports/`.
 
 ## License
 
-Code: MIT. Data: CC-BY 4.0 where the underlying source allows (Voynich and Tocharian
-parsed streams are derivative of public-domain sources; the Babington reconstruction
-is original). See `LICENSE` and `LICENSE-DATA` for the full text.
+Code: MIT (see `LICENSE`). Data: CC-BY 4.0 where the underlying source allows
+(Voynich and Tocharian parsed streams are derivative of public-domain sources;
+the Babington reconstruction is original). Per-corpus data sources and terms are
+listed in `DATA-AVAILABILITY.md`.
 
 ---
 
